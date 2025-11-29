@@ -13,6 +13,13 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     dialect: "mysql",
     logging: false, // Set to console.log to see SQL queries
+    dialectOptions: {
+      // PlanetScale requires SSL connection
+      ssl: {
+        require: true,
+        rejectUnauthorized: true, // Should be true for PlanetScale
+      },
+    },
   }
 );
 
